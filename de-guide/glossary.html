@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Glossary · The Data Engineering Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Same palette and type as the main guide; one reading column with a three-column table that stacks on phones. */
+:root {
+  --bg: #f5f7f8; --surface: #ffffff; --ink: #15202a; --muted: #586572; --line: #dce2e7;
+  --accent: #0a6b6b; --accent-soft: #e2f1f0;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141a; --surface: #151d25; --ink: #e5eaef; --muted: #9ba7b3; --line: #26323d;
+    --accent: #5cc4bb; --accent-soft: #15302f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141a; --surface: #151d25; --ink: #e5eaef; --muted: #9ba7b3; --line: #26323d;
+  --accent: #5cc4bb; --accent-soft: #15302f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.6;
+  padding-inline: 16px; margin: 0;
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+main { max-width: 1040px; margin: 0 auto; padding-block: 48px 80px; }
+.back { font-family: var(--f-mono); font-size: 0.78rem; text-decoration: none; display: inline-block; margin-bottom: 28px; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 {
+  font-family: var(--f-display); font-weight: 800; font-stretch: 80%;
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem); line-height: 1; letter-spacing: -0.01em;
+  margin: 0 0 18px;
+}
+.intro { max-width: 65ch; margin: 0 0 8px; }
+.status-line { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 36px; font-variant-numeric: tabular-nums; }
+code { font-family: var(--f-mono); font-size: 0.85em; background: var(--accent-soft); padding: 1px 4px; border-radius: 3px; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+th {
+  font-family: var(--f-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line);
+}
+td { padding: 14px 16px; vertical-align: top; border-top: 1px solid var(--line); font-size: 0.95rem; line-height: 1.5; }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-family: var(--f-display); font-stretch: 85%; font-weight: 700; font-size: 1rem; width: 20%; }
+td:nth-child(2) { width: 38%; }
+td:nth-child(3) { color: var(--muted); }
+tr:target td { background: var(--accent-soft); }
+tr { scroll-margin-top: 16px; }
+
+footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; font-size: 0.85rem; color: var(--muted); max-width: 65ch; }
+
+@media (max-width: 720px) {
+  main { padding-block: 28px 56px; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { border-top: 1px solid var(--line); padding: 14px 16px; }
+  tbody tr:first-child { border-top: 0; }
+  td, td:first-child, td:nth-child(2) { width: auto; border: 0; padding: 0; }
+  td:first-child { margin-bottom: 4px; }
+  td:nth-child(3) { margin-top: 8px; font-size: 0.9rem; }
+  td:nth-child(3):empty { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">&larr; The Data Engineering Map</a>
+  <p class="eyebrow">Appendix A.1</p>
+  <h1>Glossary</h1>
+  <p class="intro">Each entry gives what the term means, then the trap or the reason it matters. New terms are added as the guide grows.</p>
+  <p class="status-line">19 terms · updated Dec 2026</p>
+
+  <table>
+    <thead>
+      <tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Trap or why it matters</th></tr>
+    </thead>
+    <tbody>
+      <tr id="acid-transaction"><td>ACID transaction</td><td>A write that either fully happens or not at all, with readers never seeing a half-finished state.</td><td>Without it, a dashboard refreshing mid-load can show half-updated numbers. Plain data lakes could not guarantee this.</td></tr>
+      <tr id="as-of-correctness"><td>As-of correctness</td><td>Each row reflects only what was known at that point in time.</td><td></td></tr>
+      <tr id="censored-demand"><td>Censored demand</td><td>Recorded sales capped by available stock, so sales understate demand.</td><td></td></tr>
+      <tr id="completeness-gate"><td>Completeness gate</td><td>A check that blocks or flags publication until the expected data has arrived.</td><td></td></tr>
+      <tr id="data-contract"><td>Data contract</td><td>What a source delivers (schema, meaning, timing, completeness) and what consumers can rely on, written or not.</td><td></td></tr>
+      <tr id="data-lake"><td>Data lake</td><td>Cheap object storage (S3, GCS) holding any data in raw form: CSV, JSON logs, images, PDFs.</td><td>Flexible and cheap, but without discipline it becomes a swamp: no guarantee that data is correct or current, no clean way to update records, slow queries.</td></tr>
+      <tr id="data-warehouse"><td>Data warehouse</td><td>A database built for analysis, not for running transactions. Data is cleaned and structured before loading.</td><td>Fast and reliable for SQL questions such as weekly sales by store. Historically expensive storage, and only structured tables fit. Examples: BigQuery, Snowflake, Redshift.</td></tr>
+      <tr id="grain"><td>Grain</td><td>What one row represents: a transaction line, a site-day, a site-week.</td><td></td></tr>
+      <tr id="idempotent-load"><td>Idempotent load</td><td>A load that gives the same table whether it runs once or several times.</td><td>Pipelines fail and orchestrators retry automatically. Appending makes every retry double-count; overwriting a partition or MERGE on a key makes retries safe.</td></tr>
+      <tr id="lakehouse"><td>Lakehouse</td><td>Lake storage with warehouse-like reliability added by an open table format.</td><td>One copy of data serves both BI dashboards (SQL) and data science or ML (Python, Spark), instead of paying for a lake plus a warehouse copy. Snowflake and BigQuery now read Iceberg tables, so the boundary is blurring.</td></tr>
+      <tr id="medallion-architecture"><td>Medallion architecture</td><td>Bronze (raw, as ingested), silver (cleaned, deduplicated, conformed), gold (business-ready aggregates).</td><td>The process side of lakehouse discipline. Deduplication usually happens in silver; dashboards read gold.</td></tr>
+      <tr id="merge"><td>MERGE (upsert)</td><td>Match incoming rows to existing ones on a key: update if found, insert if new.</td><td>The standard way to handle late-arriving or corrected records, such as orders that arrive two days late. It also makes a load idempotent.</td></tr>
+      <tr id="open-table-format"><td>Open table format</td><td>A metadata layer over Parquet files that records which files make up a table at each moment. Examples: Delta Lake, Apache Iceberg, Apache Hudi.</td><td>This is the software that enforces lakehouse discipline. It provides ACID transactions, updates and deletes, schema enforcement and time travel.</td></tr>
+      <tr id="parquet"><td>Parquet</td><td>A columnar file format: values are stored column by column, compressed.</td><td>A query that needs only price and SKU reads those two columns and skips the rest. CSV must read every column of every row.</td></tr>
+      <tr id="reverse-etl"><td>Reverse ETL</td><td>Pushing warehouse data back into operational tools.</td><td></td></tr>
+      <tr id="scd-type-2"><td>SCD type 2</td><td>A history table with valid-from and valid-to times per record, so past states can be rebuilt.</td><td></td></tr>
+      <tr id="schema-on-write-vs-read"><td>Schema-on-write vs schema-on-read</td><td>On write: structure is enforced when data is loaded (warehouse). On read: structure is applied when someone queries it (lake).</td><td>On write catches bad data early but is rigid. On read is flexible but pushes every consumer to interpret raw data, often inconsistently.</td></tr>
+      <tr id="test-vs-transformation"><td>Test vs transformation</td><td>A test detects a problem and fails loudly (for example a dbt <code>unique</code> test on order_id). A transformation fixes it (for example deduplication in silver).</td><td>Mature pipelines have three layers: prevent (idempotent loads), fix (transformations), detect (tests). A lakehouse guarantees structure, not correct values: a negative price still gets through without a test.</td></tr>
+      <tr id="time-travel"><td>Time travel</td><td>Querying a table as it was at an earlier point in time.</td><td>Useful for debugging (what did the table say before last night's load?) and for reproducing an analysis.</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Part of <a href="./">The Data Engineering Map</a>. All text here is my own. This is a living document and will change as I learn.
+  </footer>
+</main>
+</body>
+</html>
