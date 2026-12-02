@@ -180,7 +180,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px;
 <div class="wrap">
   <nav class="index" aria-label="Sections">
     <p class="brand">The Data Engineering Map</p>
-    <p class="ver">v0.4 · Oct 2026</p>
+    <p class="ver">v0.5 · Dec 2026</p>
     <ol><li><a href="#approach"><span class="n">00</span>The approach<span class="dot"></span></a></li></ol>
     <p class="part">I · Foundations</p>
     <ol>
@@ -204,6 +204,10 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px;
     <p class="part">IV · Leading</p>
     <ol>
       <li><a href="#s11"><span class="n">11</span>The leader's job<span class="dot"></span></a></li>
+    </ol>
+    <p class="part">Appendices</p>
+    <ol>
+      <li><a href="glossary.html"><span class="n">A.1</span>Glossary<span class="dot"></span></a></li>
     </ol>
   </nav>
 
@@ -495,19 +499,9 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px;
     <article class="stub" id="appx">
       <div class="sec-head"><span class="n">A</span><h3 class="title">Appendices</h3><span class="chip">Built as we go</span></div>
       <ol class="subs">
-        <li><span class="sn">A.1</span><span>Glossary</span></li>
+        <li><span class="sn">A.1</span><span><a href="glossary.html">Glossary</a>: 19 terms, each with its meaning and the trap or why it matters</span></li>
         <li><span class="sn">A.2</span><span>One end-to-end architecture, completed after section 8</span></li>
         <li><span class="sn">A.3</span><span>Recall question bank, one question per subsection</span></li>
-      </ol>
-      <ol class="pts glossary">
-        <li><b>Data contract.</b> What a source delivers (schema, meaning, timing, completeness) and what consumers can rely on, written or not.</li>
-        <li><b>Grain.</b> What one row represents: a transaction line, a site-day, a site-week.</li>
-        <li><b>As-of correctness.</b> Each row reflects only what was known at that point in time.</li>
-        <li><b>Idempotent load.</b> Running a load once or many times for the same input leaves the target in the same state.</li>
-        <li><b>Completeness gate.</b> A check that blocks or flags publication until the expected data has arrived.</li>
-        <li><b>SCD type 2.</b> A history table with valid-from and valid-to times per record, so past states can be rebuilt.</li>
-        <li><b>Reverse ETL.</b> Pushing warehouse data back into operational tools.</li>
-        <li><b>Censored demand.</b> Recorded sales capped by available stock, so sales understate demand.</li>
       </ol>
     </article>
 
