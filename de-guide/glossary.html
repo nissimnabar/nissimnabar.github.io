@@ -84,7 +84,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px;
   <p class="eyebrow">Appendix A.1</p>
   <h1>Glossary</h1>
   <p class="intro">Each entry gives what the term means, then the trap or the reason it matters. New terms are added as the guide grows.</p>
-  <p class="status-line">19 terms · updated Dec 2026</p>
+  <p class="status-line">25 terms · updated Dec 2026</p>
 
   <table>
     <thead>
@@ -94,10 +94,13 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px;
       <tr id="acid-transaction"><td>ACID transaction</td><td>A write that either fully happens or not at all, with readers never seeing a half-finished state.</td><td>Without it, a dashboard refreshing mid-load can show half-updated numbers. Plain data lakes could not guarantee this.</td></tr>
       <tr id="as-of-correctness"><td>As-of correctness</td><td>Each row reflects only what was known at that point in time.</td><td></td></tr>
       <tr id="censored-demand"><td>Censored demand</td><td>Recorded sales capped by available stock, so sales understate demand.</td><td></td></tr>
+      <tr id="change-data-feed"><td>Change data feed (CDF)</td><td>Delta's record of row-level inserts, updates and deletes per commit, readable as a batch or a stream.</td><td>If a reader falls behind the feed's retention period, changes are lost silently.</td></tr>
       <tr id="completeness-gate"><td>Completeness gate</td><td>A check that blocks or flags publication until the expected data has arrived.</td><td></td></tr>
       <tr id="data-contract"><td>Data contract</td><td>What a source delivers (schema, meaning, timing, completeness) and what consumers can rely on, written or not.</td><td></td></tr>
       <tr id="data-lake"><td>Data lake</td><td>Cheap object storage (S3, GCS) holding any data in raw form: CSV, JSON logs, images, PDFs.</td><td>Flexible and cheap, but without discipline it becomes a swamp: no guarantee that data is correct or current, no clean way to update records, slow queries.</td></tr>
       <tr id="data-warehouse"><td>Data warehouse</td><td>A database built for analysis, not for running transactions. Data is cleaned and structured before loading.</td><td>Fast and reliable for SQL questions such as weekly sales by store. Historically expensive storage, and only structured tables fit. Examples: BigQuery, Snowflake, Redshift.</td></tr>
+      <tr id="delta-lake"><td>Delta Lake</td><td>An open table format that adds a transaction log on top of Parquet files in object storage, giving ACID commits, MERGE, time travel and a change data feed.</td><td></td></tr>
+      <tr id="effectively-once"><td>Effectively-once delivery</td><td>Events may be delivered more than once, but idempotent consumers make the end result identical to exactly-once.</td><td></td></tr>
       <tr id="grain"><td>Grain</td><td>What one row represents: a transaction line, a site-day, a site-week.</td><td></td></tr>
       <tr id="idempotent-load"><td>Idempotent load</td><td>A load that gives the same table whether it runs once or several times.</td><td>Pipelines fail and orchestrators retry automatically. Appending makes every retry double-count; overwriting a partition or MERGE on a key makes retries safe.</td></tr>
       <tr id="lakehouse"><td>Lakehouse</td><td>Lake storage with warehouse-like reliability added by an open table format.</td><td>One copy of data serves both BI dashboards (SQL) and data science or ML (Python, Spark), instead of paying for a lake plus a warehouse copy. Snowflake and BigQuery now read Iceberg tables, so the boundary is blurring.</td></tr>
@@ -106,10 +109,13 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px;
       <tr id="open-table-format"><td>Open table format</td><td>A metadata layer over Parquet files that records which files make up a table at each moment. Examples: Delta Lake, Apache Iceberg, Apache Hudi.</td><td>This is the software that enforces lakehouse discipline. It provides ACID transactions, updates and deletes, schema enforcement and time travel.</td></tr>
       <tr id="parquet"><td>Parquet</td><td>A columnar file format: values are stored column by column, compressed.</td><td>A query that needs only price and SKU reads those two columns and skips the rest. CSV must read every column of every row.</td></tr>
       <tr id="reverse-etl"><td>Reverse ETL</td><td>Pushing warehouse data back into operational tools.</td><td></td></tr>
+      <tr id="right-shape"><td>Right shape</td><td>Data in the grain, structure, semantics and time correctness a consumer can use directly.</td><td>Data can be correct, on time, and cheap, and still be the wrong shape.</td></tr>
       <tr id="scd-type-2"><td>SCD type 2</td><td>A history table with valid-from and valid-to times per record, so past states can be rebuilt.</td><td></td></tr>
       <tr id="schema-on-write-vs-read"><td>Schema-on-write vs schema-on-read</td><td>On write: structure is enforced when data is loaded (warehouse). On read: structure is applied when someone queries it (lake).</td><td>On write catches bad data early but is rigid. On read is flexible but pushes every consumer to interpret raw data, often inconsistently.</td></tr>
       <tr id="test-vs-transformation"><td>Test vs transformation</td><td>A test detects a problem and fails loudly (for example a dbt <code>unique</code> test on order_id). A transformation fixes it (for example deduplication in silver).</td><td>Mature pipelines have three layers: prevent (idempotent loads), fix (transformations), detect (tests). A lakehouse guarantees structure, not correct values: a negative price still gets through without a test.</td></tr>
       <tr id="time-travel"><td>Time travel</td><td>Querying a table as it was at an earlier point in time.</td><td>Useful for debugging (what did the table say before last night's load?) and for reproducing an analysis.</td></tr>
+      <tr id="transactional-outbox"><td>Transactional outbox</td><td>Write the state change and the "event to publish" in one atomic commit; a separate relay publishes the events later, so state and events cannot diverge.</td><td></td></tr>
+      <tr id="type-a-type-b"><td>Type A and Type B data engineering</td><td>Type A buys and works at a higher abstraction; Type B builds where infrastructure is a competitive edge.</td><td>The warning sign is Type B behaviour in a Type A business.</td></tr>
     </tbody>
   </table>
 
