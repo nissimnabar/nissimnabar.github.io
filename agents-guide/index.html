@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The AI Agents Map</title>
+<meta name="claude:search" content="A learning guide to AI agents for data science leaders: a clickable concept map, eleven concept sections with plain definitions, a leader&#39;s lens and terms, applied check questions with answer boxes saved in the browser, and a searchable glossary. Reads like a long-form field guide or study handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Same design system as The Data Engineering Map; adds the concept map, study boxes and progress marks. */
+:root {
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --ink: #15202a;
+  --muted: #586572;
+  --line: #dce2e7;
+  --accent: #0a6b6b;
+  --accent-soft: #e2f1f0;
+  --next: #9a5b0f;
+  --next-soft: #f8ecd9;
+  --done: #2c7a3f;
+  --done-soft: #e3f2e6;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141a; --surface: #151d25; --ink: #e5eaef; --muted: #9ba7b3; --line: #26323d;
+    --accent: #5cc4bb; --accent-soft: #15302f; --next: #e3a556; --next-soft: #33260f;
+    --done: #74c48a; --done-soft: #16301d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141a; --surface: #151d25; --ink: #e5eaef; --muted: #9ba7b3; --line: #26323d;
+  --accent: #5cc4bb; --accent-soft: #15302f; --next: #e3a556; --next-soft: #33260f;
+  --done: #74c48a; --done-soft: #16301d; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.0625rem; line-height: 1.65;
+  padding-inline: 16px; padding-block: 0;
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px;
+  padding-block: 48px 80px;
+}
+
+/* Index */
+.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-family: var(--f-display); max-height: calc(100vh - 48px); overflow-y: auto; }
+.index .brand { font-weight: 800; font-stretch: 85%; font-size: 1.05rem; line-height: 1.2; margin: 0 0 4px; }
+.index .ver { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); margin: 0 0 20px; }
+.index .part { font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 14px 8px 4px; }
+.index .part:first-of-type { margin-top: 0; }
+.index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.index a {
+  display: grid; grid-template-columns: 26px 1fr auto; align-items: baseline; gap: 6px;
+  text-decoration: none; color: var(--ink); font-size: 0.86rem; font-weight: 500;
+  padding: 5px 8px; border-radius: 6px;
+}
+.index a:hover { background: var(--accent-soft); }
+.index .n { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); align-self: center; }
+.dot.next { background: var(--next); }
+.dot.done { background: var(--done); }
+
+/* Header */
+.eyebrow { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 {
+  font-family: var(--f-display); font-weight: 800; font-stretch: 80%;
+  font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; letter-spacing: -0.01em;
+  margin: 0 0 18px; text-wrap: balance;
+}
+.intro { max-width: 65ch; margin: 0 0 12px; }
+.status-line { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 40px; font-variant-numeric: tabular-nums; }
+
+/* How each section works */
+.howto { margin: 0 0 48px; }
+.howto h2, .lifecycle h2 { font-family: var(--f-display); font-stretch: 85%; font-size: 1.1rem; font-weight: 700; margin: 0 0 12px; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.legend li { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; min-width: 0; font-size: 0.9rem; line-height: 1.45; }
+.legend b { display: block; font-family: var(--f-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+
+/* Approach */
+.approach { margin: 0 0 48px; }
+.approach h2 { font-family: var(--f-display); font-stretch: 85%; font-size: 1.1rem; font-weight: 700; margin: 0 0 12px; }
+.approach > p { max-width: 65ch; margin: 0 0 16px; }
+.rules { margin: 0; padding-left: 1.2em; font-size: 0.95rem; max-width: 65ch; }
+.rules li { margin-bottom: 4px; }
+.approach h3 { font-family: var(--f-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+
+/* Lifecycle */
+.lifecycle { margin: 0 0 56px; }
+.lifecycle p { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; max-width: 65ch; }
+.stages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.stages li {
+  flex: 1 1 120px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  padding: 10px 12px; border-radius: 4px;
+}
+.stages b { display: block; font-family: var(--f-display); font-stretch: 85%; font-size: 0.95rem; }
+.stages span { font-family: var(--f-mono); font-size: 0.7rem; color: var(--muted); }
+.under {
+  margin-top: 8px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 4px;
+  font-family: var(--f-mono); font-size: 0.74rem; color: var(--muted); line-height: 1.6;
+}
+.under strong { color: var(--ink); font-weight: 500; }
+
+/* Parts */
+.part-head { padding-block: 40px 8px; }
+.part-head .eyebrow { margin-bottom: 6px; }
+.part-head h2 { font-family: var(--f-display); font-weight: 800; font-stretch: 80%; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.05; margin: 0 0 8px; text-wrap: balance; }
+.part-head p { color: var(--muted); margin: 0; max-width: 65ch; }
+
+/* Sections */
+.sec, .stub { border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.sec { padding-block: 40px; }
+.stub { padding-block: 26px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; margin-bottom: 8px; }
+.sec-head .n { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); }
+.sec h3.title, .stub h3.title {
+  font-family: var(--f-display); font-weight: 700; font-stretch: 85%;
+  font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.15; margin: 0; text-wrap: balance;
+}
+.stub h3.title { font-size: clamp(1.15rem, 2.4vw, 1.35rem); }
+.chip {
+  font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); white-space: nowrap;
+}
+.chip.next { background: var(--next-soft); color: var(--next); border-color: transparent; }
+.chip.done { background: var(--done-soft); color: var(--done); border-color: transparent; }
+.lede { font-style: italic; color: var(--muted); margin: 0 0 6px; max-width: 65ch; }
+.src { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
+
+.subs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 3px; max-width: 65ch; font-size: 0.95rem; }
+.subs li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.subs .sn { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.deep { font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--next); background: var(--next-soft); padding: 1px 6px; border-radius: 3px; margin-left: 6px; white-space: nowrap; }
+.light { font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 0 6px; border-radius: 3px; margin-left: 6px; white-space: nowrap; }
+
+.blocks { display: grid; gap: 14px; margin-top: 24px; }
+.block { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; min-width: 0; }
+.block h4 {
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+}
+.block p { margin: 0; max-width: 65ch; }
+.block.mine { border-left: 3px solid var(--accent); }
+.block.lens h4 { color: var(--next); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.pending { color: var(--muted); font-style: italic; }
+.pts { margin: 10px 0 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 65ch; }
+.block > p + .pts { margin-top: 12px; }
+.block h4 + .pts { margin-top: 0; }
+.qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.qs li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.lvl { font-family: var(--f-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; font-size: 0.85rem; color: var(--muted); max-width: 65ch; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 28px 56px; }
+  .index { position: static; max-height: none; border: 1px solid var(--line); border-radius: 6px; padding: 14px; background: var(--surface); }
+  .qs li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* Concept map */
+.map-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin: 0 0 12px; }
+.map { width: 100%; height: auto; display: block; }
+.map .t { fill: var(--ink); font-family: var(--f-display); }
+.map .q { fill: var(--muted); font-family: var(--f-mono); }
+.map .box { fill: none; stroke: var(--line); stroke-width: 1.25; }
+.map .hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.map .band { fill: var(--bg); stroke: var(--line); stroke-width: 1.25; }
+.map .ln { stroke: var(--muted); stroke-width: 1.25; fill: none; }
+.map .ah { fill: var(--muted); }
+.map a .box, .map a .hot { transition: stroke 0.15s; }
+.map a:hover .box { stroke: var(--accent); }
+.map a:focus-visible { outline: none; }
+.map a:focus-visible .box, .map a:focus-visible .hot { stroke: var(--accent); stroke-width: 2.5; }
+.map-note { color: var(--muted); font-size: 0.95rem; margin: 0 0 8px; max-width: 65ch; }
+
+/* Section extras */
+.found { margin: 14px 0 0; font-size: 0.92rem; color: var(--muted); max-width: 65ch; }
+.found b { font-family: var(--f-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+details.terms > summary { cursor: pointer; font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); list-style: none; }
+details.terms > summary::-webkit-details-marker { display: none; }
+details.terms > summary::before { content: "+ "; }
+details.terms[open] > summary::before { content: "- "; }
+details.terms .pts { margin-top: 12px; }
+table.price { border-collapse: collapse; margin: 14px 0 4px; font-size: 0.92rem; background: var(--surface); border: 1px solid var(--line); }
+table.price th, table.price td { text-align: left; padding: 6px 12px; border-top: 1px solid var(--line); }
+table.price th { font-family: var(--f-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+table.price td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.cap { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); margin: 0; }
+
+/* Study boxes: saved only in this browser */
+.checkq { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: q; }
+.checkq li { counter-increment: q; }
+.checkq p { margin: 0 0 6px; max-width: 65ch; }
+.checkq p::before { content: counter(q) ". "; font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+textarea.note {
+  width: 100%; min-height: 64px; resize: vertical; font: inherit; font-size: 0.92rem; line-height: 1.5;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px;
+}
+textarea.note:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.hint { font-family: var(--f-mono); font-size: 0.7rem; color: var(--muted); margin: 8px 0 0; }
+.sec-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; }
+button.mark, button.tool {
+  font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.04em; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+button.mark:hover, button.tool:hover { border-color: var(--accent); }
+button.mark:focus-visible, button.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.mark[aria-pressed="true"] { background: var(--done-soft); color: var(--done); border-color: transparent; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 40px; }
+
+/* Detailed pass list */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
+.plan li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.plan .n { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.srcs { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 65ch; font-size: 0.92rem; }
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<nav class="index" aria-label="Sections">
+<p class="brand">The AI Agents Map</p>
+<p class="ver">v0.1 · Dec 2026</p>
+<ol><li><a href="#approach"><span class="n">00</span>The approach<span class="dot"></span></a></li>
+<li><a href="#map"><span class="n">00</span>The concept map<span class="dot"></span></a></li></ol>
+<p class="part">I · The agent itself</p><ol>
+<li><a href="#s1"><span class="n">01</span>The model<span class="dot" data-dot="s1"></span></a></li>
+<li><a href="#s2"><span class="n">02</span>Prompts and context engineering<span class="dot" data-dot="s2"></span></a></li>
+<li><a href="#s3"><span class="n">03</span>Tools and the agent loop<span class="dot" data-dot="s3"></span></a></li>
+<li><a href="#s4"><span class="n">04</span>MCP (Model Context Protocol)<span class="dot" data-dot="s4"></span></a></li>
+<li><a href="#s5"><span class="n">05</span>Retrieval and RAG<span class="dot" data-dot="s5"></span></a></li>
+<li><a href="#s6"><span class="n">06</span>Memory<span class="dot" data-dot="s6"></span></a></li>
+</ol>
+<p class="part">II · The system around it</p><ol>
+<li><a href="#s7"><span class="n">07</span>Planning, workflows and multi-agent patterns<span class="dot" data-dot="s7"></span></a></li>
+<li><a href="#s8"><span class="n">08</span>Evals<span class="dot" data-dot="s8"></span></a></li>
+<li><a href="#s9"><span class="n">09</span>Guardrails, safety and governance<span class="dot" data-dot="s9"></span></a></li>
+<li><a href="#s10"><span class="n">10</span>Cost and latency<span class="dot" data-dot="s10"></span></a></li>
+<li><a href="#s11"><span class="n">11</span>Deployment and operations<span class="dot" data-dot="s11"></span></a></li>
+</ol>
+<p class="part">Appendices</p><ol><li><a href="#detailed"><span class="n">A.1</span>The detailed pass<span class="dot"></span></a></li><li><a href="glossary.html"><span class="n">A.2</span>Glossary<span class="dot"></span></a></li><li><a href="#sources"><span class="n">A.3</span>Sources<span class="dot"></span></a></li></ol>
+</nav>
+<main>
+<p class="eyebrow">For data science leaders crossing into AI agents</p>
+<h1>The AI Agents Map</h1>
+<p class="intro">An AI agent is a language model that runs in a loop, choosing tools and acting on their results until a goal is met. Everything else in this guide is about what goes into that loop, what comes out of it, and how you know it worked. The first pass maps the vocabulary in eleven short sections; a detailed pass follows, one section at a time.</p>
+<p class="status-line">Concepts pass complete · detailed pass 0 of 11 · by Nisseem</p>
+<p class="status-line" id="progress" aria-live="polite"></p>
+<div class="tools"><button class="tool" type="button" id="copy">Copy my notes</button><button class="tool" type="button" id="export">Download my notes</button><button class="tool" type="button" id="clear">Clear my notes</button></div>
+
+<section class="approach" aria-labelledby="approach">
+<h2 id="approach">The approach</h2>
+<p>I lead data science and analytics teams. As more of the work moves to agents, the leader's job is to review designs they did not write and ask the questions that decide whether they ship. This guide is how I am building that judgment: a fast map of the vocabulary first, then a detailed pass, section by section.</p>
+<p>It builds on <a href="https://tashigoenka.github.io/ai_guide/">Tashi Goenka's AI guide</a>, which explains how a language model works from next-token prediction up. This guide starts where hers ends. Where the two overlap, a <b>Foundations</b> note points to her numbered section instead of repeating it.</p>
+<h3>Ground rules</h3>
+<ul class="rules"><li>Every term is defined in plain words, with why it matters to someone leading AI builds.</li><li>Product and protocol facts are checked against primary sources, with dates.</li><li>Each section ends with questions that apply the idea to a design, not recall it.</li></ul>
+</section>
+
+<section class="howto" aria-labelledby="howto">
+<h2 id="howto">How each section works</h2>
+<ul class="legend">
+<li><b>Core idea</b>The concept, defined once, in plain words.</li>
+<li><b>Leader's lens</b>Why it matters when you lead AI builds, and what to ask in a design review.</li>
+<li><b>Terms you will hear</b>The vocabulary, one line each. All terms are also in the glossary.</li>
+<li><b>Check your understanding</b>Applied questions. Type your answers; they stay in your browser.</li>
+<li><b>In my words</b>My own summary, written after the detailed session.</li>
+</ul>
+</section>
+
+<section class="lifecycle" aria-labelledby="map">
+<h2 id="map">The concept map</h2>
+<p>Read it left to right: context goes into the loop, the loop acts on systems through tools, patterns decide how loops are combined, and four disciplines surround the whole system. Select a box to jump to its section.</p>
+<div class="map-wrap"><svg class="map" viewBox="0 0 760 420" role="img" aria-label="An agent is a model in a loop; the rest feeds, checks or runs it">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="ln"><path d="M236 84H274" marker-end="url(#ah)"/><path d="M486 72H524" marker-end="url(#ah)"/><path d="M524 104H486" marker-end="url(#ah)"/><path d="M380 136V168" marker-end="url(#ah)"/><path d="M380 244V272" marker-end="url(#ah)"/></g>
+<text class="q" x="255" y="76" text-anchor="middle" font-size="11">feeds</text>
+<text class="q" x="505" y="64" text-anchor="middle" font-size="11">call</text>
+<text class="q" x="505" y="122" text-anchor="middle" font-size="11">result</text>
+<text class="q" x="388" y="156" font-size="11">how loops are combined</text>
+<text class="q" x="388" y="262" font-size="11">checked, governed and run by</text>
+<a href="#s2" aria-label="What goes in: sections 2, 5 and 6"><rect class="box" x="24" y="36" width="212" height="100" rx="8"/><text class="t" x="130.0" y="60" text-anchor="middle" font-size="13" font-weight="700">What goes in</text><text class="t" x="130.0" y="78" text-anchor="middle" font-size="12" font-weight="500">2 Prompts and context</text><text class="t" x="130.0" y="94" text-anchor="middle" font-size="12" font-weight="500">5 Retrieved documents</text><text class="t" x="130.0" y="110" text-anchor="middle" font-size="12" font-weight="500">6 Memory</text></a>
+<a href="#s3" aria-label="The agent loop: sections 1 and 3"><rect class="hot" x="274" y="36" width="212" height="100" rx="8"/><text class="t" x="380.0" y="60" text-anchor="middle" font-size="13" font-weight="700">The agent loop (1, 3)</text><text class="t" x="380.0" y="78" text-anchor="middle" font-size="12" font-weight="500">The model reads its context,</text><text class="t" x="380.0" y="94" text-anchor="middle" font-size="12" font-weight="500">calls a tool or answers,</text><text class="t" x="380.0" y="110" text-anchor="middle" font-size="12" font-weight="500">reads the result, repeats</text></a>
+<a href="#s4" aria-label="What it acts on: sections 3 and 4"><rect class="box" x="524" y="36" width="212" height="100" rx="8"/><text class="t" x="630.0" y="60" text-anchor="middle" font-size="13" font-weight="700">What it acts on (3, 4)</text><text class="t" x="630.0" y="78" text-anchor="middle" font-size="12" font-weight="500">Tools: search, code, APIs</text><text class="t" x="630.0" y="94" text-anchor="middle" font-size="12" font-weight="500">MCP servers wrap systems</text><text class="t" x="630.0" y="110" text-anchor="middle" font-size="12" font-weight="500">Data, documents and apps</text></a>
+<a href="#s7" aria-label="Patterns: section 7"><rect class="box" x="274" y="168" width="212" height="76" rx="8"/><text class="t" x="380.0" y="192" text-anchor="middle" font-size="13" font-weight="700">Patterns (7)</text><text class="t" x="380.0" y="210" text-anchor="middle" font-size="12" font-weight="500">Single agent or workflow;</text><text class="t" x="380.0" y="226" text-anchor="middle" font-size="12" font-weight="500">orchestrator with subagents</text></a>
+<rect class="band" x="24" y="272" width="712" height="128" rx="8"/>
+<text class="t" x="40" y="296" font-size="13" font-weight="700">Around the whole system</text>
+<a href="#s8" aria-label="Evals: section 8"><rect class="box" x="40" y="312" width="158" height="72" rx="8"/><text class="t" x="119.0" y="336" text-anchor="middle" font-size="13" font-weight="700">Evals (8)</text><text class="t" x="119.0" y="354" text-anchor="middle" font-size="12" font-weight="500">Task sets, graders,</text><text class="t" x="119.0" y="370" text-anchor="middle" font-size="12" font-weight="500">pass rates over time</text></a>
+<a href="#s9" aria-label="Guardrails: section 9"><rect class="box" x="214" y="312" width="158" height="72" rx="8"/><text class="t" x="293.0" y="336" text-anchor="middle" font-size="13" font-weight="700">Guardrails (9)</text><text class="t" x="293.0" y="354" text-anchor="middle" font-size="12" font-weight="500">Approvals, limits,</text><text class="t" x="293.0" y="370" text-anchor="middle" font-size="12" font-weight="500">audit trails</text></a>
+<a href="#s10" aria-label="Cost and latency: section 10"><rect class="box" x="388" y="312" width="158" height="72" rx="8"/><text class="t" x="467.0" y="336" text-anchor="middle" font-size="13" font-weight="700">Cost, latency (10)</text><text class="t" x="467.0" y="354" text-anchor="middle" font-size="12" font-weight="500">Tokens, caching,</text><text class="t" x="467.0" y="370" text-anchor="middle" font-size="12" font-weight="500">model per step</text></a>
+<a href="#s11" aria-label="Operations: section 11"><rect class="box" x="562" y="312" width="158" height="72" rx="8"/><text class="t" x="641.0" y="336" text-anchor="middle" font-size="13" font-weight="700">Operations (11)</text><text class="t" x="641.0" y="354" text-anchor="middle" font-size="12" font-weight="500">Hosting, tracing,</text><text class="t" x="641.0" y="370" text-anchor="middle" font-size="12" font-weight="500">versions, rollout</text></a>
+</svg></div>
+</section>
+<header class="part-head"><p class="eyebrow">Part I</p><h2>The agent itself</h2><p>The model, what it sees, what it can call, and what it remembers.</p></header>
+<article class="sec" id="s1">
+<div class="sec-head"><span class="n">01</span><h3 class="title">The model</h3><span class="chip" data-chip="s1">Concepts</span></div>
+<p class="lede">What is actually making the decisions inside an agent?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>The model is the decision maker inside the agent: a large language model (LLM) that reads text and predicts what comes next, one token at a time. In an agent it does three jobs on every turn: it reads everything in its context, decides whether to answer or call a tool, and writes the next step. It remembers nothing between calls; anything it seems to remember was put back into its context by the application.</p>
+<p class="found"><b>Foundations</b>tokens, temperature, the context window, reasoning models, fine-tuning and hallucination are explained in Tashi Goenka&#x27;s sections 02, 07, 08, 10, 14 and 27. The terms below are the ones a builder needs on top. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Model choice is a design decision per step, not per project. A large model can plan and judge; a small, cheap model is often enough for routing, extraction or formatting. When a team says the agent is using the best model everywhere, ask what it costs per task and whether a smaller model was tested on the easy steps. For regulated work, the exact model version is part of the audit record, because a new version can change answers.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Model family and tiers:</b> providers sell large, medium and small models (for Anthropic: Opus, Sonnet, Haiku) at very different prices, so the tier is chosen per step.</li><li><b>Model version pinning:</b> calling one exact, dated model version so behavior does not change underneath you.</li><li><b>Structured output:</b> forcing the answer into a fixed shape, usually JSON that matches a schema, so code can read it reliably.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>A team uses the largest model for every step of an agent that classifies support tickets and then drafts replies. Which step would you test on a smaller model first, and why?</p><textarea class="note" data-key="s1-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>An agent passed validation in March. In June its answers changed, though nobody touched the prompt. What is the most likely cause, and which control would have prevented it?</p><textarea class="note" data-key="s1-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>The agent&#x27;s output feeds a dashboard that breaks whenever the wording changes. Which feature fixes this?</p><textarea class="note" data-key="s1-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s1-notes" aria-label="Your notes on The model" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s1" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s2">
+<div class="sec-head"><span class="n">02</span><h3 class="title">Prompts and context engineering</h3><span class="chip" data-chip="s2">Concepts</span></div>
+<p class="lede">What does the model see at each step, and what does it lose?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>Context is everything the model sees on one call: the system prompt, the user request, examples, tool definitions, retrieved documents, memory and the results of earlier tool calls. Prompt engineering is writing good instructions. Context engineering is the wider job of deciding what goes into that window at each step, and what stays out, because the window is finite and answers get worse as it fills with noise.</p>
+<p class="found"><b>Foundations</b>Tashi Goenka&#x27;s section 08 (the context window and lost in the middle) and the context engineering part of her section 26. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Most agent failures that look like the model not being smart enough are context failures: the right fact was not there, or it was buried under irrelevant text. In a design review, ask what the agent sees at step 5 of a long task, not only at step 1. In a causal-inference agent, the approved causal graph is the single most important piece of context; it should be carried forward explicitly, not left to scroll out of the window.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>System prompt:</b> standing instructions set by the builder, such as role, rules and output format. The user does not see it.</li><li><b>Few-shot examples:</b> a handful of worked examples placed in the prompt to show the expected behavior.</li><li><b>Prompt template:</b> a prompt with slots filled in by code at run time.</li><li><b>Context rot:</b> accuracy falling as the context grows long, even within the window limit.</li><li><b>Compaction:</b> summarizing older parts of a long session so the agent can keep working without losing the thread.</li><li><b>Just-in-time context:</b> keeping only pointers (file paths, record IDs) in context and loading the content when the agent needs it.</li><li><b>Prompt caching:</b> reusing an unchanged prompt prefix across calls at a fraction of the price (section 10).</li><li><b>Prompt injection:</b> hostile instructions hidden in content the agent reads (section 9). It is a context problem before it is a security problem.</li><li><b>Agent Skills:</b> folders of instructions, scripts and reference files (a SKILL.md file plus extras) that an agent loads only when a task needs them. Anthropic launched them in October 2025 and published them as an open standard in December 2025.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>A causal-inference agent works well at step 1, but at step 12 it estimates an effect using a confounder the analyst rejected at step 3. What is the likely context failure, and what is the fix?</p><textarea class="note" data-key="s2-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>A team pastes a 300-page operating manual into every call so that the model has everything. Name two problems with this.</p><textarea class="note" data-key="s2-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>Which belongs in the system prompt and which should be loaded just in time: the output format rules, or a customer&#x27;s full account history?</p><textarea class="note" data-key="s2-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s2-notes" aria-label="Your notes on Prompts and context engineering" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s2" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s3">
+<div class="sec-head"><span class="n">03</span><h3 class="title">Tools and the agent loop</h3><span class="chip" data-chip="s3">Concepts</span></div>
+<p class="lede">How does a model that only writes text end up acting on real systems?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>A tool is a function the model can ask the application to run, described by a name, a plain-language description and an input schema. The model never runs anything itself: it writes a tool request, the application executes it, and the result goes back into the context. The agent loop repeats this (think, call a tool, read the result) until the model decides the goal is met or a limit stops it. Anthropic draws the line this way: a workflow follows code paths you wrote in advance, while an agent decides its own next step.</p>
+<p class="found"><b>Foundations</b>Tashi Goenka&#x27;s section 26 defines the loop and tool use, and shows why errors compound: 95% reliability per step over ten steps gives about 60% task success. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Tool design is where most of an agent&#x27;s quality and risk lives. A vague description leads to wrong calls; a tool that can write to a system of record is a risk decision, not a coding detail. A causal-inference agent is a clean example: four tools that mirror the DoWhy steps (model, identify, estimate, refute), with a human approval between proposing the graph and estimating. In reviews, ask for the tool list, which tools can change data, and what stops the loop.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Function calling, or tool use:</b> the model&#x27;s ability to request a tool call in a structured format.</li><li><b>Tool schema:</b> the definition of a tool&#x27;s inputs, usually JSON Schema, that tells the model what arguments to supply.</li><li><b>Tool result:</b> what the application returns to the model after running the tool, including errors.</li><li><b>Agent loop, or ReAct loop:</b> reason, act, observe, repeat. ReAct is the name of an early research pattern for this loop.</li><li><b>Stop condition:</b> what ends the loop: a final answer, a turn limit, a budget limit or a human checkpoint.</li><li><b>Read tools and write tools:</b> tools that only fetch data versus tools that change something. Write tools need tighter controls.</li><li><b>Human in the loop:</b> a step where a person must approve before the agent continues.</li><li><b>Code execution:</b> a tool that lets the agent write and run code in a sandbox, useful for analysis and data work.</li><li><b>Computer use:</b> a tool that lets the model operate a screen with clicks and typing, for systems with no API.</li><li><b>Agent framework or SDK:</b> a library that runs the loop for you, such as the Claude Agent SDK, LangGraph or the OpenAI Agents SDK. Useful later; building the loop by hand once teaches more.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>An agent has a tool update_crm(record_id, fields). What two questions do you ask before approving it?</p><textarea class="note" data-key="s3-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>A tool returns the first 50 rows of a 10,000-row query without saying the result was cut. What goes wrong, and how should the tool behave instead?</p><textarea class="note" data-key="s3-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>An agent calls the same search tool 40 times in a row. What should have stopped it?</p><textarea class="note" data-key="s3-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+<li><p>A monthly report whose steps never change: agent or workflow?</p><textarea class="note" data-key="s3-q4" aria-label="Your answer to question 4" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s3-notes" aria-label="Your notes on Tools and the agent loop" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s3" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s4">
+<div class="sec-head"><span class="n">04</span><h3 class="title">MCP (Model Context Protocol)</h3><span class="chip" data-chip="s4">Concepts</span></div>
+<p class="lede">Why wrap a system once instead of writing a connector for every AI tool?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>MCP is an open standard for connecting AI applications to tools and data, so a system is wrapped once as an MCP server and then works with any MCP-capable client. Anthropic introduced it in November 2024 and donated it in December 2025 to the Agentic AI Foundation, a fund under the Linux Foundation co-founded with Block and OpenAI. The current specification revision is dated 2026-07-28: requests are now stateless, so servers can sit behind ordinary load balancers, and long-running jobs, skills and interactive interfaces are handled through optional extensions.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>MCP changes the build-versus-reuse math. A team that wraps a data warehouse or a document store as an MCP server once can use it from Claude, ChatGPT, Copilot, IDEs and its own agents. It also moves risk: an MCP server is a door into a system, so who may connect, which tools it exposes, and whether those tools are read-only become governance questions. The specification itself says hosts must get user consent before invoking a tool and that tool descriptions from untrusted servers are untrusted.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Host:</b> the AI application the user works in, such as Claude Desktop or an IDE.</li><li><b>Client:</b> the connector inside the host that talks to one server.</li><li><b>Server:</b> the program that exposes a system&#x27;s capabilities over MCP.</li><li><b>Tools, resources and prompts:</b> the three things a server can offer: functions the model can call, data the model or user can read, and reusable prompt templates.</li><li><b>Elicitation:</b> a server asking the user for missing information mid-task.</li><li><b>Transport:</b> how messages travel. Local servers run on the same machine; remote servers are reached over HTTP.</li><li><b>MCP extensions:</b> opt-in additions, notably Tasks (long jobs with a handle you can poll later), Skills over MCP, and MCP Apps (forms and charts shown inside the chat).</li><li><b>Authorization:</b> remote servers use OAuth. An Enterprise Managed Authorization extension, built with Okta, lets a company&#x27;s identity provider decide who reaches which server.</li><li><b>A2A (Agent2Agent):</b> a separate open protocol, created by Google in April 2025 and now hosted by the Linux Foundation, for agents to discover and work with other agents. MCP connects an agent to tools; A2A connects agents to each other.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>Three teams each built their own connector to the same document store for three different AI tools. What does MCP change?</p><textarea class="note" data-key="s4-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>A vendor offers an MCP server for an ERP system that exposes 60 tools, including delete and update. What do you ask for before connecting it?</p><textarea class="note" data-key="s4-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>A report takes 20 minutes to generate behind an MCP tool. Which MCP feature fits?</p><textarea class="note" data-key="s4-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+<li><p>When would you need A2A rather than MCP?</p><textarea class="note" data-key="s4-q4" aria-label="Your answer to question 4" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s4-notes" aria-label="Your notes on MCP (Model Context Protocol)" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s4" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s5">
+<div class="sec-head"><span class="n">05</span><h3 class="title">Retrieval and RAG</h3><span class="chip" data-chip="s5">Concepts</span></div>
+<p class="lede">When an answer is wrong, did the model reason badly or never see the right page?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>Retrieval means finding the few passages that answer a question in a large body of documents and placing them in the model&#x27;s context. Retrieval-augmented generation (RAG) is the pattern of retrieving first and generating the answer from what was retrieved. In agents, retrieval is often just another tool: the agent searches, reads, refines its query and searches again, which is called agentic search.</p>
+<p class="found"><b>Foundations</b>Tashi Goenka&#x27;s sections 04 and 27 cover chunking, embeddings, vector stores, hybrid search, reranking, recall at k and the common retrieval failures in detail. The terms below add the agent and controlled-document angle. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>When a RAG answer is wrong, the cause is usually that the right passage never reached the model, not that the model reasoned badly. So retrieval needs its own measurement, separate from answer quality. In regulated work, the bar is exact citation back to a source page in a controlled document, which shapes how documents are chunked and stored from day one. This is where data engineering meets agent design.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Agentic search:</b> the agent searching, reading and searching again as a tool, instead of one retrieval before generation.</li><li><b>Contextual Retrieval:</b> Anthropic&#x27;s method of adding a short document-level summary to each chunk before indexing. With reranking, it cut failed retrievals by 67% in Anthropic&#x27;s tests.</li><li><b>Grounding and citations:</b> tying each claim in the answer to a retrieved source page the reader can check. The bar for any controlled document.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>Users say a document assistant gives wrong answers. Before changing the model, which single metric do you check?</p><textarea class="note" data-key="s5-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>Queries mention exact product codes and order numbers, and semantic search misses them. What do you add?</p><textarea class="note" data-key="s5-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>An auditor asks where a claim in an answer came from. What must the design have provided?</p><textarea class="note" data-key="s5-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s5-notes" aria-label="Your notes on Retrieval and RAG" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s5" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s6">
+<div class="sec-head"><span class="n">06</span><h3 class="title">Memory</h3><span class="chip" data-chip="s6">Concepts</span></div>
+<p class="lede">What should an agent remember, and who decides when it forgets?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>Memory is whatever the application saves and later puts back into the model&#x27;s context, since the model itself keeps nothing between calls. Short-term memory is the current conversation and its tool results. Long-term memory is information stored outside the model, in files or databases, and brought back in a later session: a user&#x27;s preferences, decisions already made, or notes the agent wrote for itself.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Memory is a data governance decision dressed up as a feature. Every saved item raises the same questions you already ask of a data product: what is kept, for how long, who can read it, and whether it holds personal data. Memory also goes stale; an agent acting on a note that was true last month is a quiet source of errors. In reviews, ask what the agent remembers, where it lives, and how a wrong memory gets corrected.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Short-term or working memory:</b> what is in the context window right now.</li><li><b>Long-term memory:</b> stored facts retrieved in future sessions, often through the same retrieval methods as section 5.</li><li><b>Episodic memory:</b> records of past runs and what happened in them.</li><li><b>Semantic memory:</b> general facts the agent has learned about the user or domain.</li><li><b>Procedural memory:</b> learned ways of doing a task; in practice, often stored as instructions or skills.</li><li><b>Memory tool:</b> a tool that lets the agent read and write its own notes, for example to a file directory.</li><li><b>Project instruction files:</b> plain files such as CLAUDE.md or AGENTS.md that tell a coding agent the conventions of a repository each time it starts.</li><li><b>State:</b> the data an application keeps about a task in progress, such as the approved graph, step reached and outputs so far. Good agents keep state in code, not only in the model&#x27;s context.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>A sales assistant remembers a customer&#x27;s discount from last quarter and offers it again after the policy changed. Which memory design rule was missing?</p><textarea class="note" data-key="s6-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>A customer service agent stores notes from every conversation forever. Which three questions do you ask?</p><textarea class="note" data-key="s6-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>Where should an approved causal graph live: in the conversation history or in state? Why?</p><textarea class="note" data-key="s6-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s6-notes" aria-label="Your notes on Memory" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s6" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<header class="part-head"><p class="eyebrow">Part II</p><h2>The system around it</h2><p>How agents are combined, tested, kept safe, paid for and run.</p></header>
+<article class="sec" id="s7">
+<div class="sec-head"><span class="n">07</span><h3 class="title">Planning, workflows and multi-agent patterns</h3><span class="chip" data-chip="s7">Concepts</span></div>
+<p class="lede">Why is this an agent and not a workflow?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>Patterns are the standard ways to arrange model calls and tools, from a fixed chain to a team of agents. Anthropic&#x27;s Building Effective Agents names five workflow patterns and then the fully autonomous agent, and its advice is to use the simplest one that does the job.</p>
+<ol class="pts"><li><b>Prompt chaining:</b> fixed steps in sequence, each call working on the last one&#x27;s output, with checks in between.</li><li><b>Routing:</b> a first call classifies the input and sends it to the right specialized path or model.</li><li><b>Parallelization:</b> independent subtasks run at once (sectioning), or the same task runs several times and the answers are compared (voting).</li><li><b>Orchestrator and workers:</b> a lead model breaks a task into subtasks it decides at run time and hands them to workers.</li><li><b>Evaluator and optimizer:</b> one call drafts, another critiques against criteria, and the loop repeats until the draft passes.</li><li><b>Autonomous agent:</b> the model plans and chooses its own steps and tools, for open-ended tasks where steps cannot be fixed in advance.</li></ol>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>The most valuable review question is often why this is an agent and not a workflow. A fixed workflow is cheaper, faster, easier to test and much easier to validate in a regulated setting. Multi-agent designs help when subtasks are truly independent or need separate context, but they cost many times the tokens of a single agent and are harder to debug. A causal-inference agent sits in the middle: a mostly fixed sequence with one human checkpoint, which is a strength, not a limitation.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Planning:</b> the agent writes a plan before acting, then executes and revises it.</li><li><b>Task decomposition:</b> breaking a goal into smaller subtasks.</li><li><b>Reflection or self-critique:</b> the agent checks its own output before finishing.</li><li><b>Subagent:</b> a helper agent given one subtask and its own clean context, which returns only a summary to the lead agent.</li><li><b>Multi-agent system:</b> several agents with distinct roles that coordinate, usually through an orchestrator.</li><li><b>Handoff:</b> passing control and context from one agent to another.</li><li><b>Long-running agent:</b> an agent that works for hours across many context windows, relying on notes, state and compaction.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>A team proposes five agents (planner, researcher, analyst, writer, critic) for a weekly sales summary built from fixed inputs. What do you push back with?</p><textarea class="note" data-key="s7-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>Requests arrive in three distinct types, and each needs different handling. Which pattern fits?</p><textarea class="note" data-key="s7-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>A draft must meet a written checklist before it goes out. Which pattern fits?</p><textarea class="note" data-key="s7-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+<li><p>When is a subagent worth its extra cost?</p><textarea class="note" data-key="s7-q4" aria-label="Your answer to question 4" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s7-notes" aria-label="Your notes on Planning, workflows and multi-agent patterns" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s7" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s8">
+<div class="sec-head"><span class="n">08</span><h3 class="title">Evals</h3><span class="chip" data-chip="s8">Concepts</span></div>
+<p class="lede">How do you know the agent works, and keeps working after the next change?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>An eval is a repeatable test of whether an agent does its job: a set of tasks, a way to grade each attempt, and a pass rate you track over time. Because agents are non-deterministic and take many steps, one good demo proves little; an eval suite run on every change is what turns a prototype into something you can ship and defend.</p>
+<p class="found"><b>Foundations</b>Tashi Goenka&#x27;s section 25 covers public benchmarks and pass@1 versus pass@k for models. This section is about evals for your own agent, which adds pass^k, regression suites and transcripts. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Evals are the single best signal of a team&#x27;s maturity. Ask whether a task set existed before go-live, who wrote the graders, and what the pass rate was on the last change. An eval is an experiment design problem, so data scientists have an edge here: a causal-inference agent tested on synthetic data with a known true effect has real ground truth, which most agent evals lack. In regulated work, eval results become validation evidence, so they should be versioned and readable by an auditor.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Task:</b> one test case with an input and success criteria.</li><li><b>Trial:</b> one attempt at a task. Agents vary, so tasks are run several times.</li><li><b>Grader:</b> the logic that scores a trial. Code-based graders check exact facts; model-based graders (LLM as judge) score open-ended quality; human graders set the standard and calibrate the others.</li><li><b>Transcript or trace:</b> the full record of a trial: every model call, tool call and result. Reading failed transcripts is where most learning happens.</li><li><b>Golden set:</b> a curated, versioned set of tasks with agreed correct answers.</li><li><b>pass@k:</b> the chance that at least one of k attempts succeeds. Fine for a tool a human supervises.</li><li><b>pass^k:</b> the chance that all k attempts succeed. The right measure when the agent must be reliable every time.</li><li><b>Capability suite and regression suite:</b> hard tasks that show what the agent can newly do, versus tasks it already passes that must keep passing after every change.</li><li><b>Offline and online evals:</b> tests before release versus monitoring of live traffic after release.</li><li><b>Eval-driven development:</b> writing the evals first and building until they pass, the agent version of test-driven development.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>A demo worked three times in a row, and the team wants to go live. What do you ask for?</p><textarea class="note" data-key="s8-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>Agent A has a pass@3 of 90%. Agent B has a pass^3 of 70%. Which measure matters for an unattended overnight batch job, and why?</p><textarea class="note" data-key="s8-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>How would you build ground truth for a causal-inference agent&#x27;s eval set?</p><textarea class="note" data-key="s8-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+<li><p>After a prompt change, the new capability tasks pass but an old task now fails. Which suite caught it, and what do you do next?</p><textarea class="note" data-key="s8-q4" aria-label="Your answer to question 4" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s8-notes" aria-label="Your notes on Evals" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s8" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s9">
+<div class="sec-head"><span class="n">09</span><h3 class="title">Guardrails, safety and governance</h3><span class="chip" data-chip="s9">Concepts</span></div>
+<p class="lede">What may the agent never do, and how would you know if it did?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>Guardrails are the controls that limit what an agent can do and catch it when it goes wrong: permissions, approvals, input and output checks, and hard limits. Governance is the organizational layer above them: who owns the agent, what risk tier it sits in, what evidence shows it works, and how every action can be traced afterwards.</p>
+<p class="found"><b>Foundations</b>Tashi Goenka&#x27;s section 15 explains why prompt injection has no reliable fix inside the model, so the defences are architectural. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>An agent acts, so its failures are actions, not just wrong text. The strongest control is design: give the agent the fewest and narrowest tools the task needs, make tools on regulated systems read-only by default, and put a named human approver on any write. Then log every step. Regulated industries already require secure, time-stamped audit trails for electronic records, and any agent that touches those records inherits the requirement.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Prompt injection:</b> instructions hidden in a web page, email or document that try to make the agent do something else. Indirect injection, through content the agent reads, is the harder case.</li><li><b>Lethal trifecta:</b> Simon Willison&#x27;s name for the dangerous mix of access to private data, exposure to untrusted content, and a way to send data out. Remove any one leg and the risk drops sharply.</li><li><b>Least privilege:</b> each tool and credential gets only the access the task needs.</li><li><b>Sandboxing:</b> running the agent&#x27;s code and tools in an isolated environment that cannot reach what it should not.</li><li><b>Approval gate:</b> a step that waits for a human yes before an irreversible action.</li><li><b>Input and output filters:</b> checks before and after the model, such as personal data redaction, blocked topics and format validation.</li><li><b>Audit trail:</b> a secure, time-stamped record of every model call, tool call, input, output and model version.</li><li><b>Model risk management:</b> the bank-style discipline of inventorying models, tiering them by risk and validating them before use. Agents are increasingly brought under it.</li><li><b>AI governance frameworks:</b> reference standards such as the NIST AI Risk Management Framework, ISO/IEC 42001 and the EU AI Act, which organizations use to structure their own policies.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>An agent reads incoming email, can query the customer database and can send email. What risk pattern is this, and what is the cheapest fix?</p><textarea class="note" data-key="s9-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>An agent drafts and then files an incident report with a regulator. Where does the human approval belong?</p><textarea class="note" data-key="s9-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>A team says its system prompt tells the model to ignore any instructions inside documents. Is that enough? Why or why not?</p><textarea class="note" data-key="s9-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+<li><p>What must an audit trail record for each tool call?</p><textarea class="note" data-key="s9-q4" aria-label="Your answer to question 4" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s9-notes" aria-label="Your notes on Guardrails, safety and governance" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s9" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s10">
+<div class="sec-head"><span class="n">10</span><h3 class="title">Cost and latency</h3><span class="chip" data-chip="s10">Concepts</span></div>
+<p class="lede">What does one completed task cost, and how long does the user wait?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>An agent&#x27;s cost is the tokens it reads and writes across every turn of the loop, and its latency is the time those turns take end to end. Both grow with the number of steps, because each turn usually re-reads the whole context so far. The right unit is cost and time per completed task, not per call.</p>
+<p class="found"><b>Foundations</b>Tashi Goenka&#x27;s section 03 explains why output costs more than input and how caching works. Her price tiers are illustrative and older than the table below. <a href="https://tashigoenka.github.io/ai_guide/">Read her guide</a>.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Unit economics decide whether a pilot scales, especially for high-volume use cases. The main levers are few and well understood: a smaller model for easy steps, prompt caching for repeated context, batch processing for work that can wait, fewer loop turns, and parallel tool calls. Output tokens cost about five times input tokens on current Claude models, so verbose agents are expensive agents.</p>
+<table class="price"><thead><tr><th>Model</th><th>Input, USD</th><th>Output, USD</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td class="num">4.00</td><td class="num">20.00</td></tr><tr><td>Claude Sonnet 5.5</td><td class="num">2.00</td><td class="num">10.00</td></tr><tr><td>Claude Haiku 5.5 (prompts up to 100K tokens)</td><td class="num">0.10</td><td class="num">0.50</td></tr></tbody></table><p class="cap">List prices per million tokens, checked Dec 18, 2026, from the <a href="https://platform.claude.com/docs/about-claude/pricing">Claude pricing page</a>.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Input and output tokens:</b> what the model reads versus what it writes. Priced separately.</li><li><b>Prompt caching:</b> storing an unchanged prompt prefix so later calls read it cheaply. On Claude, a cache read costs 0.1 times the base input price for most models (0.05 times for Opus 5.5 and Sonnet 5.5), a 5-minute cache write costs 1.25 times and a 1-hour write 2 times.</li><li><b>Batch API:</b> submitting non-urgent requests to run within a day at 50% off input and output.</li><li><b>Model routing:</b> sending each step to the cheapest model that handles it well.</li><li><b>Time to first token:</b> how long before the first word of a response appears. Drives how fast an agent feels.</li><li><b>Parallel tool calls:</b> the model requesting several independent tools in one turn to save round trips.</li><li><b>Token budget or turn limit:</b> a cap that stops a runaway loop.</li><li><b>Long context pricing:</b> on Claude 4.6 and later models, except Haiku 5.5, the 1 million token window is priced at the standard rate, so a long context is costly through volume, not through a premium.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>Every agent run re-sends a 20,000-token instruction block that never changes. Which lever cuts that cost most?</p><textarea class="note" data-key="s10-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>A nightly job scores 50,000 product descriptions, and results are needed by morning. Which lever applies?</p><textarea class="note" data-key="s10-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>Why is cost per call the wrong metric for an agent?</p><textarea class="note" data-key="s10-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+<li><p>An agent writes 2,000-word explanations that nobody reads. Why does this hurt cost more than long inputs do?</p><textarea class="note" data-key="s10-q4" aria-label="Your answer to question 4" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s10-notes" aria-label="Your notes on Cost and latency" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s10" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<article class="sec" id="s11">
+<div class="sec-head"><span class="n">11</span><h3 class="title">Deployment and operations</h3><span class="chip" data-chip="s11">Concepts</span></div>
+<p class="lede">How does a change reach production, and how would you know it made things worse?</p>
+<div class="blocks">
+<div class="block"><h4>Core idea</h4><p>Deployment is everything needed to run an agent for real users: where the model is hosted, where the loop and tools run, how changes are released, and how the team sees what the agent is doing in production. Operations is keeping it healthy afterwards: monitoring quality and cost, catching drift, and handling incidents.</p>
+</div>
+<div class="block lens"><h4>Leader's lens</h4><p>Agents fail quietly. A prompt edit, a new model version or a change in source data can lower quality with no error message, so the team needs traces, dashboards and the regression suite from section 8 running on every release. Hosting choices also carry constraints familiar from data work: which cloud, which region, and where data may travel. In reviews, ask how a change reaches production, how it is rolled back, and who is paged when the agent misbehaves.</p>
+</div>
+<div class="block"><details class="terms" open><summary>Terms you will hear</summary><ol class="pts"><li><b>Model hosting:</b> calling the model through the provider&#x27;s API or through a cloud platform such as Amazon Bedrock or Google Cloud Vertex AI, often chosen to keep data inside an organization&#x27;s own cloud.</li><li><b>Agent harness or runtime:</b> the code that runs the loop, executes tools and manages state, built by hand or with an agent SDK.</li><li><b>Observability:</b> collecting traces, logs and metrics so every run can be inspected step by step. OpenTelemetry is the common open standard for traces.</li><li><b>Prompt and model versioning:</b> treating prompts, tool definitions and model versions like code, with history and review.</li><li><b>Shadow mode:</b> running a new version beside the old one on live inputs without showing its outputs to users.</li><li><b>Canary release:</b> giving a new version to a small share of traffic first, then widening it if metrics hold.</li><li><b>Drift:</b> quality changing over time because inputs, data or models changed.</li><li><b>Rate limits:</b> caps from the provider on requests or tokens per minute, which shape how many tasks can run at once.</li><li><b>Data residency:</b> keeping data and model processing within a required country or region.</li><li><b>LLMOps or AgentOps:</b> the practice of running LLM and agent systems in production, the agent counterpart of MLOps.</li></ol></details></div>
+<div class="block"><h4>Check your understanding</h4><ol class="checkq">
+<li><p>A prompt edit shipped on Friday and quality dropped with no errors. What should have caught it before release, and what should have caught it after?</p><textarea class="note" data-key="s11-q1" aria-label="Your answer to question 1" placeholder="Your answer"></textarea></li>
+<li><p>An organization requires data to stay in its cloud region. What does that change in the design?</p><textarea class="note" data-key="s11-q2" aria-label="Your answer to question 2" placeholder="Your answer"></textarea></li>
+<li><p>How would you release a new model version for a live agent safely?</p><textarea class="note" data-key="s11-q3" aria-label="Your answer to question 3" placeholder="Your answer"></textarea></li>
+</ol><p class="hint">Answers are not published. What you type is saved only in this browser.</p></div>
+<div class="pair">
+<div class="block mine"><h4>In my words</h4><p class="pending">Written after the detailed session on this section.</p></div>
+<div class="block"><h4>Your notes</h4><textarea class="note" data-key="s11-notes" aria-label="Your notes on Deployment and operations" placeholder="Two or three sentences in your own words, and where you have seen this in a real design"></textarea><p class="hint">Saved only in this browser.</p></div>
+</div></div>
+<div class="sec-foot"><button class="mark" type="button" data-mark="s11" aria-pressed="false">Mark as read</button><a href="#top" class="cap">Back to top</a></div>
+</article>
+<header class="part-head" id="detailed"><p class="eyebrow">Appendix A.1</p><h2>The detailed pass</h2><p>Eleven sections, each taught in one session, summarized in my words, and tested with application questions.</p></header>
+<ol class="plan">
+<li><span class="n">01</span><span>What an agent is, and when a workflow is enough</span><span class="chip next">In progress</span></li>
+<li><span class="n">02</span><span>Context engineering</span><span class="chip">Planned</span></li>
+<li><span class="n">03</span><span>Tools, the agent loop and model choice</span><span class="chip">Planned</span></li>
+<li><span class="n">04</span><span>Evals</span><span class="chip">Planned</span></li>
+<li><span class="n">05</span><span>MCP and Agent Skills</span><span class="chip">Planned</span></li>
+<li><span class="n">06</span><span>Multi-agent patterns and planning</span><span class="chip">Planned</span></li>
+<li><span class="n">07</span><span>Retrieval and RAG</span><span class="chip">Planned</span></li>
+<li><span class="n">08</span><span>Memory and state</span><span class="chip">Planned</span></li>
+<li><span class="n">09</span><span>Guardrails, governance and audit trails</span><span class="chip">Planned</span></li>
+<li><span class="n">10</span><span>Cost and latency</span><span class="chip">Planned</span></li>
+<li><span class="n">11</span><span>Deployment and operations</span><span class="chip">Planned</span></li>
+</ol>
+<header class="part-head" id="sources"><p class="eyebrow">Appendix A.3</p><h2>Sources</h2><p>All pages were checked on Dec 18, 2026.</p></header>
+<ol class="srcs">
+<li><a href="https://modelcontextprotocol.io/specification/latest">MCP specification, revision 2026-07-28</a>: hosts, clients, servers, features, extensions and security principles.</li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">MCP joins the Agentic AI Foundation</a>: the donation and co-founders (Dec 9, 2025).</li>
+<li><a href="https://venturebeat.com/orchestration/mcp-just-got-its-biggest-update-ever-heres-what-changes-for-ai-agents">VentureBeat on the July 2026 MCP update</a>: stateless transport, Tasks, MCP Apps, Enterprise Managed Authorization.</li>
+<li><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic: donating Agent Skills to the Agentic AI Foundation</a>: skills launched October 2025, open standard December 2025.</li>
+<li><a href="https://linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents">Linux Foundation launches the Agent2Agent project</a>: A2A origin and hosting (Jun 23, 2025).</li>
+<li><a href="https://platform.claude.com/docs/about-claude/pricing">Claude pricing</a>: list prices, batch discount and long-context pricing.</li>
+<li><a href="https://platform.claude.com/docs/build-with-claude/prompt-caching">Claude prompt caching</a>: cache write and read multipliers.</li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building Effective Agents</a>: workflows versus agents and the five patterns.</li>
+<li><a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective Context Engineering for AI Agents</a>: context as a finite resource, compaction and subagents.</li>
+<li><a href="https://anthropic.com/research/contextual-retrieval">Contextual Retrieval</a>: contextual embeddings, BM25 and reranking.</li>
+<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying Evals for AI Agents</a>: graders, transcripts, pass@k versus pass^k.</li>
+<li><a href="https://tashigoenka.github.io/ai_guide/">Tashi Goenka, AI guide</a>: the foundation layer this guide builds on.</li>
+</ol>
+<footer>All text here is my own. This is a living document and will change as I learn. Notes, answers and read marks you add are stored only in your browser.</footer>
+</main>
+</div>
+<script>
+(function () {
+  var P = "agents-map:";
+  var ids = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"];
+  function get(k) { try { return localStorage.getItem(P + k); } catch (x) { return null; } }
+  function set(k, v) { try { if (v) localStorage.setItem(P + k, v); else localStorage.removeItem(P + k); } catch (x) {} }
+  document.querySelectorAll("textarea.note").forEach(function (t) {
+    var k = t.getAttribute("data-key");
+    t.value = get(k) || "";
+    var timer;
+    t.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { set(k, t.value); }, 300); });
+  });
+  function paint() {
+    var done = 0;
+    ids.forEach(function (id) {
+      var on = get("read-" + id) === "1";
+      if (on) done++;
+      var b = document.querySelector('[data-mark="' + id + '"]');
+      if (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "Read" : "Mark as read"; }
+      var d = document.querySelector('[data-dot="' + id + '"]');
+      if (d) { d.className = "dot" + (on ? " done" : ""); d.title = on ? "Read" : ""; }
+      var c = document.querySelector('[data-chip="' + id + '"]');
+      if (c) { c.className = "chip" + (on ? " done" : ""); c.textContent = on ? "Read" : "Concepts"; }
+    });
+    var p = document.getElementById("progress");
+    if (p) p.textContent = done + " of " + ids.length + " concept sections read in this browser";
+  }
+  document.querySelectorAll("button.mark").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-mark");
+      set("read-" + id, get("read-" + id) === "1" ? "" : "1");
+      paint();
+    });
+  });
+  function collect() {
+    var lines = ["The AI Agents Map: my notes", ""];
+    document.querySelectorAll("article.sec").forEach(function (a) {
+      var title = a.querySelector("h3").textContent;
+      var chunk = [];
+      a.querySelectorAll("textarea.note").forEach(function (t) {
+        if (!t.value.trim()) return;
+        var lab = t.closest("li") ? t.closest("li").querySelector("p").textContent : "Notes";
+        chunk.push(lab, t.value.trim(), "");
+      });
+      if (chunk.length) lines.push("## " + a.querySelector(".n").textContent + " " + title, "", ...chunk);
+    });
+    return lines.join("\n");
+  }
+  var cp = document.getElementById("copy");
+  if (cp) cp.addEventListener("click", function () {
+    var txt = collect();
+    var done = function (m) { cp.textContent = m; setTimeout(function () { cp.textContent = "Copy my notes"; }, 1800); };
+    try { navigator.clipboard.writeText(txt).then(function () { done("Copied"); }, function () { done("Copy failed"); }); } catch (x) { done("Copy failed"); }
+  });
+  var ex = document.getElementById("export");
+  if (ex && window.claude) ex.hidden = true;
+  if (ex) ex.addEventListener("click", function () {
+    var lines = [collect()];
+    var blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+    var u = URL.createObjectURL(blob), l = document.createElement("a");
+    l.href = u; l.download = "agents-map-notes.md"; document.body.appendChild(l); l.click(); l.remove();
+    setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+  });
+  var clr = document.getElementById("clear");
+  if (clr) clr.addEventListener("click", function () {
+    if (clr.dataset.armed !== "1") { clr.dataset.armed = "1"; clr.textContent = "Select again to clear everything"; setTimeout(function () { clr.dataset.armed = ""; clr.textContent = "Clear my notes"; }, 4000); return; }
+    clr.dataset.armed = ""; clr.textContent = "Clear my notes";
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(P) === 0) localStorage.removeItem(k); }); } catch (x) {}
+    document.querySelectorAll("textarea.note").forEach(function (t) { t.value = ""; });
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
